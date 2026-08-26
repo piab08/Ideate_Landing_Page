@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHFEST 2026 — An Aetherial Renaissance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #07080c;
+      --panel: #0d1017;
+      --text: #f5f7fb;
+      --muted: #8e96a8;
+      --line: rgba(255,255,255,.11);
+      --acid: #d7ff3f;
+      --cyan: #52e8ff;
+      --pink: #ff4fa3;
+      --orange: #ff7a45;
+      --max: 1240px;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--acid);
+      color: #000;
+    }
+
+    /* ---------------- BACKGROUND ---------------- */
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: .045;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      opacity: .15;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    .orb {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .13;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb.one {
+      background: var(--cyan);
+      top: 100px;
+      right: -180px;
+    }
+
+    .orb.two {
+      background: var(--pink);
+      top: 900px;
+      left: -230px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 56px));
+      margin: auto;
+    }
+
+    .mono {
+      font-family: "DM Mono", monospace;
+    }
+
+    /* ---------------- HEADER ---------------- */
+
+    header {
+      height: 82px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -.07em;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      border: 1px solid var(--acid);
+      transform: rotate(45deg);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-mark span {
+      width: 10px;
+      height: 10px;
+      background: var(--acid);
+      box-shadow: 0 0 20px var(--acid);
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      color: #aeb5c2;
+      font-size: 14px;
+    }
+
+    nav a {
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: var(--acid);
+    }
+
+    .nav-btn {
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 10px 16px;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .nav-btn:hover {
+      color: #050608;
+      background: var(--acid);
+      border-color: var(--acid);
+    }
+
+    /* ---------------- COMMON ---------------- */
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 18px var(--acid);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 21px;
+      border-radius: 100px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .btn.primary {
+      color: #07080a;
+      background: var(--acid);
+      border-color: var(--acid);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(215,255,63,.16);
+    }
+
+    .btn.secondary:hover {
+      background: #11151d;
+      border-color: #667083;
+    }
+
+    section {
+      padding: 115px 0;
+    }
+
+    /* ---------------- HERO ---------------- */
+
+    .hero {
+      min-height: calc(100vh - 82px);
+      display: grid;
+      align-items: center;
+      position: relative;
+      padding: 75px 0 95px;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 20px 0 30px;
+      font-size: clamp(65px, 10vw, 140px);
+      line-height: .82;
+      letter-spacing: -.09em;
+    }
+
+    h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.65);
+    }
+
+    h1 .acid {
+      color: var(--acid);
+      text-shadow: 0 0 50px rgba(215,255,63,.12);
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      color: #aeb5c3;
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .date {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #c6cbd4;
+      font: 11px "DM Mono", monospace;
+      letter-spacing: .08em;
+    }
+
+    .date strong {
+      color: var(--acid);
+    }
+
+    /* ---------------- RADAR ---------------- */
+
+    .hero-art {
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    .radar {
+      width: min(460px, 80vw);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      position: relative;
+      box-shadow:
+        inset 0 0 80px rgba(82,232,255,.03),
+        0 0 100px rgba(82,232,255,.04);
+    }
+
+    .radar::before,
+    .radar::after {
+      content: "";
+      position: absolute;
+      inset: 13%;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+    }
+
+    .radar::after {
+      inset: 29%;
+    }
+
+    .cross {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .cross.vertical {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      height: auto;
+    }
+
+    .scan {
+      position: absolute;
+      width: 50%;
+      height: 1px;
+      top: 50%;
+      right: 50%;
+      transform-origin: right center;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan)
+      );
+      animation: scan 5s linear infinite;
+    }
+
+    @keyframes scan {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .core {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      border: 1px solid var(--acid);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      background: rgba(215,255,63,.04);
+      box-shadow: 0 0 50px rgba(215,255,63,.1);
+    }
+
+    .core::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: var(--acid);
+      border-radius: 50%;
+      box-shadow: 0 0 30px var(--acid);
+    }
+
+    .node {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--acid);
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--acid);
+    }
+
+    .node.one {
+      top: 18%;
+      left: 63%;
+    }
+
+    .node.two {
+      top: 69%;
+      left: 22%;
+      background: var(--pink);
+      box-shadow: 0 0 20px var(--pink);
+    }
+
+    .node.three {
+      top: 76%;
+      left: 70%;
+      background: var(--orange);
+      box-shadow: 0 0 20px var(--orange);
+    }
+
+    .radar-label {
+      position: absolute;
+      color: #70798a;
+      font: 10px "DM Mono", monospace;
+      letter-spacing: .12em;
+    }
+
+    .label-one {
+      top: 13%;
+      right: 9%;
+    }
+
+    .label-two {
+      bottom: 15%;
+      left: 4%;
+    }
+
+    .label-three {
+      left: -3%;
+      top: 47%;
+      transform: rotate(-90deg);
+    }
+
+    .scroll {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      color: #6d7585;
+      font: 10px "DM Mono", monospace;
+      letter-spacing: .14em;
+    }
+
+    /* ---------------- TICKER ---------------- */
+
+    .ticker {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 35px;
+      padding: 17px 0;
+      font: 500 12px "DM Mono", monospace;
+      color: #aeb5c2;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      animation: marquee 22s linear infinite;
+    }
+
+    .ticker-track span {
+      display: inline-block;
+    }
+
+    .ticker-track i {
+      color: var(--acid);
+      font-style: normal;
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ---------------- SECTION HEAD ---------------- */
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(45px, 6vw, 78px);
+      line-height: .9;
+      letter-spacing: -.075em;
+      margin-top: 15px;
+    }
+
+    .section-head p {
+      max-width: 410px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    /* ---------------- STATS ---------------- */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 32px;
+      border-right: 1px solid var(--line);
+      background: rgba(255,255,255,.015);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 43px;
+      letter-spacing: -.06em;
+      margin-bottom: 7px;
+    }
+
+    .stat span {
+      color: #737d8f;
+      font: 10px "DM Mono", monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* ---------------- CARDS ---------------- */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      min-height: 290px;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.045),
+          rgba(255,255,255,.012)
+        );
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(215,255,63,.4);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      right: -55px;
+      bottom: -55px;
+    }
+
+    .card-number {
+      color: #687183;
+      font: 10px "DM Mono", monospace;
+    }
+
+    .card h3 {
+      font-size: 35px;
+      letter-spacing: -.06em;
+      margin: 60px 0 10px;
+    }
+
+    .card p {
+      max-width: 500px;
+      color: #9199a8;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .arrow {
+      position: absolute;
+      right: 25px;
+      top: 25px;
+      color: var(--acid);
+      font-size: 20px;
+    }
+
+    /* ---------------- EVENTS ---------------- */
+
+    .events {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 14px;
+    }
+
+    .feature {
+      min-height: 430px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(
+          circle at 85% 20%,
+          rgba(82,232,255,.12),
+          transparent 25%
+        ),
+        #0c1017;
+    }
+
+    .feature h3 {
+      max-width: 600px;
+      margin: 100px 0 15px;
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: .9;
+      letter-spacing: -.08em;
+    }
+
+    .feature p {
+      max-width: 500px;
+      color: #9aa2b1;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .tag {
+      color: var(--acid);
+      font: 10px "DM Mono", monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini {
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #0c1017;
+    }
+
+    .mini h4 {
+      margin: 35px 0 8px;
+      font-size: 26px;
+      letter-spacing: -.05em;
+    }
+
+    .mini p {
+      color: #8e96a6;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* ---------------- TIMELINE ---------------- */
+
+    .timeline {
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 100px;
+      gap: 20px;
+      padding: 27px 0;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .day {
+      color: var(--acid);
+      font: 11px "DM Mono", monospace;
+    }
+
+    .timeline-row h4 {
+      font-size: 23px;
+      letter-spacing: -.04em;
+    }
+
+    .timeline-row p {
+      color: #7f8796;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .location {
+      text-align: right;
+      color: #687183;
+      font: 10px "DM Mono", monospace;
+    }
+
+    /* ---------------- CTA ---------------- */
+
+    .cta {
+      padding: 80px 45px;
+      border: 1px solid rgba(215,255,63,.3);
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(
+          120deg,
+          rgba(215,255,63,.07),
+          rgba(82,232,255,.04) 55%,
+          rgba(255,79,163,.05)
+        );
+    }
+
+    .cta h2 {
+      max-width: 900px;
+      margin: 20px 0;
+      font-size: clamp(53px, 8vw, 105px);
+      line-height: .84;
+      letter-spacing: -.08em;
+    }
+
+    .cta p {
+      max-width: 520px;
+      color: #969eac;
+      line-height: 1.6;
+    }
+
+    .ring {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(215,255,63,.1);
+      border-radius: 50%;
+      right: -160px;
+      top: -190px;
+    }
+
+    /* ---------------- FOOTER ---------------- */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0 55px;
+      color: #70798a;
+      font: 11px "DM Mono", monospace;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer a:hover {
+      color: var(--acid);
+    }
+
+    /* ---------------- ANIMATION ---------------- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition:
+        opacity .7s ease,
+        transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+
+    @media (max-width: 900px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero-layout,
+      .events {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 400px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .wrap {
+        width: min(100% - 36px, var(--max));
+      }
+
+      header {
+        height: 72px;
+      }
+
+      .hero {
+        padding: 55px 0 80px;
+      }
+
+      h1 {
+        font-size: clamp(58px, 18vw, 92px);
+      }
+
+      .hero-art {
+        min-height: 320px;
+      }
+
+      .radar {
+        width: 310px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 22px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: none !important;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: none;
+      }
+
+      .timeline-row {
+        grid-template-columns: 85px 1fr;
+      }
+
+      .location {
+        display: none;
+      }
+
+      .cta {
+        padding: 55px 25px;
+      }
+
+      .scroll {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="noise"></div>
+  <div class="grid"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header>
+
+      <a href="#" class="brand">
+        <span class="brand-mark">
+          <span></span>
+        </span>
+        TECHFEST<span style="color:var(--acid)">.</span>
+      </a>
+
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#events">Events</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <a
+        href="https://techfest.org/"
+        target="_blank"
+        class="nav-btn"
+      >
+        Register ↗
+      </a>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-layout">
+
+        <div class="reveal">
+
+          <div class="eyebrow">
+            IIT Bombay · 30th Edition · 2026
+          </div>
+
+          <h1>
+            AN<br>
+            <span class="outline">AETHERIAL</span><br>
+            <span class="acid">RENAISSANCE.</span>
+          </h1>
+
+          <p class="hero-copy">
+            Where science gets loud. Where ideas become prototypes,
+            competition becomes community, and the future gets a front row seat.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              href="https://techfest.org/"
+              target="_blank"
+              class="btn primary"
+            >
+              Enter Techfest ↗
+            </a>
+
+            <a href="#events" class="btn secondary">
+              Explore the fest ↓
+            </a>
+
+          </div>
+
+          <div class="date">
+            <strong>16—18 DEC 2026</strong>
+            <span>•</span>
+            <span>IIT BOMBAY · MUMBAI</span>
+          </div>
+
+        </div>
+
+
+        <!-- RADAR -->
+        <div class="hero-art reveal">
+
+          <div class="radar">
+
+            <div class="cross"></div>
+            <div class="cross vertical"></div>
+            <div class="scan"></div>
+
+            <div class="core"></div>
+
+            <div class="node one"></div>
+            <div class="node two"></div>
+            <div class="node three"></div>
+
+            <span class="radar-label label-one">
+              SIGNAL / 30.00
+            </span>
+
+            <span class="radar-label label-two">
+              SYSTEM ONLINE
+            </span>
+
+            <span class="radar-label label-three">
+              FUTURE INDEX
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="scroll">
+        SCROLL TO DISCOVER ↓
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- TICKER -->
+  <div class="ticker">
+
+    <div class="ticker-track">
+
+      <span>
+        SCIENCE <i>✦</i>
+        TECHNOLOGY <i>✦</i>
+        INNOVATION <i>✦</i>
+        COMPETE <i>✦</i>
+        BUILD <i>✦</i>
+        EXPERIENCE <i>✦</i>
+      </span>
+
+      <span>
+        SCIENCE <i>✦</i>
+        TECHNOLOGY <i>✦</i>
+        INNOVATION <i>✦</i>
+        COMPETE <i>✦</i>
+        BUILD <i>✦</i>
+        EXPERIENCE <i>✦</i>
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <div class="wrap">
+
+    <!-- ABOUT -->
+    <section id="about">
+
+      <div class="section-head reveal">
+
+        <div>
+          <div class="eyebrow">
+            The scale
+          </div>
+
+          <h2>
+            Not a fest.<br>
+            A phenomenon.
+          </h2>
+        </div>
+
+        <p>
+          Techfest IIT Bombay brings students, builders,
+          researchers and curious minds together.
+          This concept turns that scale into a sharp digital identity.
+        </p>
+
+      </div>
+
+
+      <div class="stats reveal">
+
+        <div class="stat">
+          <strong>30<span style="font-size:20px">th</span></strong>
+          <span>Edition</span>
+        </div>
+
+        <div class="stat">
+          <strong>₹1Cr+</strong>
+          <span>Prize pool</span>
+        </div>
+
+        <div class="stat">
+          <strong>25+</strong>
+          <span>Workshop domains</span>
+        </div>
+
+        <div class="stat">
+          <strong>3</strong>
+          <span>Days of future</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+
+      <div class="section-head reveal">
+
+        <div>
+          <div class="eyebrow">
+            Choose your reality
+          </div>
+
+          <h2>
+            Find your arena.
+          </h2>
+        </div>
+
+        <p>
+          From code and robotics to hands-on learning and
+          high-energy experiences, there is a way into Techfest
+          for every kind of builder.
+        </p>
+
+      </div>
+
+
+      <div class="cards">
+
+        <article class="card reveal">
+
+          <span class="card-number">
+            01 / COMPETITIONS
+          </span>
+
+          <span class="arrow">↗</span>
+
+          <h3>Prove it.</h3>
+
+          <p>
+            AI, robotics, coding, engineering and more.
+            Enter ambitious challenges designed to test
+            what you can actually make.
+          </p>
+
+        </article>
+
+
+        <article class="card reveal">
+
+          <span class="card-number">
+            02 / WORKSHOPS
+          </span>
+
+          <span class="arrow">↗</span>
+
+          <h3>Learn it.</h3>
+
+          <p>
+            Hands-on sessions across multiple technology domains.
+            Leave with practical skills, new tools and new ideas.
+          </p>
+
+        </article>
+
+
+        <article class="card reveal">
+
+          <span class="card-number">
+            03 / SPEAKERS
+          </span>
+
+          <span class="arrow">↗</span>
+
+          <h3>Meet it.</h3>
+
+          <p>
+            Hear from people already changing the world.
+            Ask questions, challenge ideas and connect.
+          </p>
+
+        </article>
+
+
+        <article class="card reveal">
+
+          <span class="card-number">
+            04 / EXPERIENCE
+          </span>
+
+          <span class="arrow">↗</span>
+
+          <h3>Live it.</h3>
+
+          <p>
+            Three days at IIT Bombay where technology,
+            people, performance and festival energy collide.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- EVENTS -->
+    <section id="events">
+
+      <div class="section-head reveal">
+
+        <div>
+          <div class="eyebrow">
+            Featured signal
+          </div>
+
+          <h2>
+            Build. Battle.<br>
+            Break through.
+          </h2>
+        </div>
+
+      </div>
+
+
+      <div class="events">
+
+        <article class="feature reveal">
+
+          <span class="tag">
+            01 / FLAGSHIP MODE
+          </span>
+
+          <h3>
+            Robotics<br>
+            meets chaos.
+          </h3>
+
+          <p>
+            Techfest's competition culture is built for spectacle:
+            ambitious machines, sharp strategy and teams pushing
+            their engineering to the edge.
+          </p>
+
+          <div class="hero-actions">
+
+            <a
+              href="https://techfest.org/"
+              target="_blank"
+              class="btn secondary"
+            >
+              See competitions ↗
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <div class="side">
+
+          <article class="mini reveal">
+
+            <span class="tag">
+              02 / SKILL UPGRADE
+            </span>
+
+            <h4>
+              25+ domains.
+            </h4>
+
+            <p>
+              Get hands-on with technologies shaping the next decade.
+            </p>
+
+          </article>
+
+
+          <article class="mini reveal">
+
+            <span class="tag">
+              03 / OPEN ACCESS
+            </span>
+
+            <h4>
+              Registrations live.
+            </h4>
+
+            <p>
+              Jump in, compete, learn and experience Techfest 2026.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCHEDULE -->
+    <section id="schedule">
+
+      <div class="section-head reveal">
+
+        <div>
+
+          <div class="eyebrow">
+            Three-day transmission
+          </div>
+
+          <h2>
+            Mark the dates.
+          </h2>
+
+        </div>
+
+        <p>
+          Save the window. The detailed event calendar can plug
+          directly into this shell as registrations and schedules go live.
+        </p>
+
+      </div>
+
+
+      <div class="timeline">
+
+        <div class="timeline-row reveal">
+
+          <div class="day">
+            16 DEC / DAY 01
+          </div>
+
+          <div>
+            <h4>Ignition</h4>
+            <p>
+              Open the gates · workshops · competitions · first signals
+            </p>
+          </div>
+
+          <div class="location">
+            MUMBAI
+          </div>
+
+        </div>
+
+
+        <div class="timeline-row reveal">
+
+          <div class="day">
+            17 DEC / DAY 02
+          </div>
+
+          <div>
+            <h4>Acceleration</h4>
+            <p>
+              Build harder · compete deeper · meet the people behind the ideas
+            </p>
+          </div>
+
+          <div class="location">
+            IIT BOMBAY
+          </div>
+
+        </div>
+
+
+        <div class="timeline-row reveal">
+
+          <div class="day">
+            18 DEC / DAY 03
+          </div>
+
+          <div>
+            <h4>Renaissance</h4>
+            <p>
+              Finals · showcases · the last big signal before the next chapter
+            </p>
+          </div>
+
+          <div class="location">
+            2026
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section>
+
+      <div class="cta reveal">
+
+        <div class="ring"></div>
+
+        <div class="eyebrow">
+          Your next three days
+        </div>
+
+        <h2>
+          DON'T WATCH<br>
+          THE FUTURE.<br>
+          <span style="color:var(--acid)">
+            ENTER IT.
+          </span>
+        </h2>
+
+        <p>
+          Techfest 2026 is the 30th edition of Asia's largest
+          science and technology festival. Join the experience
+          at IIT Bombay.
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            href="https://techfest.org/"
+            target="_blank"
+            class="btn primary"
+          >
+            Register now ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="wrap footer-inner">
+
+      <span>
+        © 2026 TECHFEST · IIT BOMBAY
+      </span>
+
+      <span>
+        CONCEPT LANDING PAGE · NO 3D ASSETS
+      </span>
+
+      <a
+        href="https://techfest.org/"
+        target="_blank"
+      >
+        techfest.org ↗
+      </a>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+
+    document
+      .querySelectorAll(".reveal")
+      .forEach((element) => observer.observe(element));
+
+
+  </script>
+
+</body>
+</html>
